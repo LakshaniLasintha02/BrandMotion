@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BrandMotion - Animated Brand Content in Minutes</title>
+
+    <meta name="description"
+          content="Create branded animated posts, banners and stories for LinkedIn and Instagram. Pick a template, add your brand, download GIF, video or image.">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <div class="logo">Brand<span>Motion</span></div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#create">Create</a>
+            <a href="#templates">Templates</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <button id="newProjectBtn">New Project</button>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- HERO -->
+        <section class="heading" id="home">
+
+            <h1>Branded animated posts for your business, in minutes.</h1>
+
+            <p>Pick a template, add your logo and colors, and download a GIF, video or image
+               that's ready for LinkedIn, Instagram and more. No design skills needed.</p>
+
+        </section>
+
+
+        <!-- EDITOR -->
+        <section class="editor" id="create">
+
+            <!-- LEFT PANEL -->
+            <div class="controls">
+
+                <h2>Create your post</h2>
+
+                <!-- 1. TEMPLATE -->
+                <div class="step">
+
+                    <h3><span>1</span> Template</h3>
+
+                    <div class="input-group">
+
+                        <select id="templateSelect" aria-label="Template">
+                            <option value="promo">Promo Offer</option>
+                            <option value="announcement">Announcement</option>
+                            <option value="quote">Quote</option>
+                            <option value="product">Product Launch</option>
+                            <option value="event">Event Invite</option>
+                            <option value="testimonial">Testimonial</option>
+                            <option value="hiring">We're Hiring</option>
+                        </select>
+
+                        <button type="button" id="useExampleBtn" class="link-btn">
+                            Use this template's example text
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 2. CONTENT -->
+                <div class="step">
+
+                    <h3><span>2</span> Your message</h3>
+
+                    <div class="input-group">
+                        <label for="eyebrowInput">Small label</label>
+                        <input type="text" id="eyebrowInput" maxlength="30">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="headlineInput">Headline</label>
+                        <textarea id="headlineInput" maxlength="120" rows="2"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="subInput">Details</label>
+                        <textarea id="subInput" maxlength="160" rows="2"></textarea>
+                    </div>
+
+                    <div class="two-col">
+
+                        <div class="input-group">
+                            <label for="highlightInput">Badge text</label>
+                            <input type="text" id="highlightInput" maxlength="14">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="ctaInput">Button text</label>
+                            <input type="text" id="ctaInput" maxlength="24">
+                        </div>
+
+                    </div>
+
+                    <div class="input-group">
+                        <label for="footerInput">Website or handle</label>
+                        <input type="text" id="footerInput" maxlength="40">
+                    </div>
+
+                </div>
+
+
+                <!-- 3. BRAND -->
+                <div class="step">
+
+                    <h3><span>3</span> Your brand</h3>
+
+                    <div class="input-group">
+                        <label for="nameInput">Business name</label>
+                        <input type="text" id="nameInput" maxlength="30">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="logoInput">Logo (optional)</label>
+                        <input type="file" id="logoInput" accept="image/*">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Color palette</label>
+                        <div class="swatches" id="swatches"></div>
+                    </div>
+
+                    <div class="two-col">
+
+                        <div class="input-group">
+                            <label for="primaryColor">Main color</label>
+                            <input type="color" id="primaryColor" value="#1e3a8a">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="accentColor">Accent color</label>
+                            <input type="color" id="accentColor" value="#f59e0b">
+                        </div>
+
+                    </div>
+
+                    <div class="two-col">
+
+                        <div class="input-group">
+                            <label for="fontSelect">Font</label>
+                            <select id="fontSelect">
+                                <option value="Arial, Helvetica, sans-serif">Modern</option>
+                                <option value="Georgia, serif">Elegant</option>
+                                <option value="'Trebuchet MS', sans-serif">Friendly</option>
+                                <option value="Verdana, sans-serif">Clean</option>
+                                <option value="Impact, 'Arial Black', sans-serif">Bold</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="lookSelect">Look</label>
+                            <select id="lookSelect">
+                                <option value="bold">Bold (brand color)</option>
+                                <option value="light">Light</option>
+                                <option value="dark">Dark</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 4. FORMAT -->
+                <div class="step">
+
+                    <h3><span>4</span> Format &amp; motion</h3>
+
+                    <div class="input-group">
+                        <label for="formatSelect">Where will you post it?</label>
+                        <select id="formatSelect"></select>
+                    </div>
+
+                    <div class="two-col">
+
+                        <div class="input-group">
+                            <label for="bgSelect">Background</label>
+                            <select id="bgSelect">
+                                <option value="waves">Waves</option>
+                                <option value="shapes">Floating shapes</option>
+                                <option value="stripes">Diagonal stripes</option>
+                                <option value="photo">My photo</option>
+                                <option value="solid">None (solid)</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="durationSelect">Length</label>
+                            <select id="durationSelect">
+                                <option value="3">3 seconds</option>
+                                <option value="5" selected>5 seconds</option>
+                                <option value="8">8 seconds</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="input-group hidden" id="bgPhotoGroup">
+                        <label for="bgInput">Background photo</label>
+                        <input type="file" id="bgInput" accept="image/*">
+                    </div>
+
+                    <div class="input-group checkbox-group">
+                        <label for="fadeCheck">
+                            <input type="checkbox" id="fadeCheck" checked>
+                            Fade out at the end (smooth GIF loop)
+                        </label>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT PANEL -->
+            <div class="preview-section">
+
+                <h2>Live preview</h2>
+
+                <div class="canvas-wrap">
+                    <canvas id="animationCanvas" width="720" height="720"></canvas>
+                </div>
+
+                <div class="playback-controls">
+                    <button id="playBtn">Play</button>
+                    <button id="pauseBtn">Pause</button>
+                </div>
+
+                <div class="export-section">
+
+                    <h3>Download</h3>
+
+                    <button id="gifBtn">Animated GIF</button>
+                    <button id="mp4Btn">Video (MP4)</button>
+                    <button id="pngBtn">Image (PNG, full size)</button>
+
+                </div>
+
+                <p id="statusMessage">Edit anything on the left and the preview updates instantly.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- TEMPLATE GALLERY -->
+        <section class="templates" id="templates">
+
+            <h2>Templates</h2>
+
+            <p class="section-lead">Click a template to use it with your brand colors and logo.</p>
+
+            <div class="template-grid" id="templateGrid"></div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section class="about" id="about">
+
+            <h2>About BrandMotion</h2>
+
+            <p class="section-lead">Small businesses need fresh, on-brand content every week but
+               rarely have a designer. BrandMotion turns a few lines of text and a brand kit into
+               polished animated posts in under a minute.</p>
+
+            <div class="about-steps">
+
+                <div class="about-card">
+                    <span>1</span>
+                    <h3>Choose a template</h3>
+                    <p>Promo, announcement, quote, product launch, event, testimonial or hiring.</p>
+                </div>
+
+                <div class="about-card">
+                    <span>2</span>
+                    <h3>Add your brand</h3>
+                    <p>Upload your logo, pick your colors and font, and write your message.</p>
+                </div>
+
+                <div class="about-card">
+                    <span>3</span>
+                    <h3>Download &amp; post</h3>
+                    <p>Export a GIF, MP4 or PNG sized for LinkedIn, Instagram and YouTube.</p>
+                </div>
+
+            </div>
+
+            
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>© 2026 BrandMotion | Branded content, animated.</p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

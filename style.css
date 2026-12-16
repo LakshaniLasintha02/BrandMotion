@@ -1,0 +1,538 @@
+/* =========================
+   1. GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #fdfdfd;
+    color: #14162b;
+    line-height: 1.5;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================
+   2. NAVIGATION
+========================= */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 7%;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #e3e5ee;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    color: #14162b;
+    letter-spacing: -0.3px;
+}
+
+.logo span {
+    color: #2f5bea;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #4b516b;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: #2f5bea;
+}
+
+#newProjectBtn {
+    background: #14162b;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#newProjectBtn:hover {
+    background: #2f5bea;
+}
+
+
+/* =========================
+   3. LAYOUT
+========================= */
+
+.container {
+    width: 90%;
+    max-width: 1300px;
+    margin: auto;
+    padding: 50px 0 20px;
+}
+
+#home, #create, #templates, #about {
+    scroll-margin-top: 90px;
+}
+
+.heading {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 45px;
+}
+
+.heading h1 {
+    font-size: 40px;
+    line-height: 1.15;
+    letter-spacing: -0.8px;
+    margin-bottom: 16px;
+}
+
+.heading p {
+    color: #565c77;
+    font-size: 17px;
+}
+
+.editor {
+    display: grid;
+    grid-template-columns: 390px 1fr;
+    gap: 26px;
+    align-items: start;
+}
+
+.controls,
+.preview-section {
+    background: white;
+    padding: 26px;
+    border-radius: 16px;
+    border: 1px solid #e3e5ee;
+    box-shadow: 0 2px 10px rgba(20, 22, 43, 0.04);
+}
+
+.preview-section {
+    position: sticky;
+    top: 86px;
+}
+
+.controls h2,
+.preview-section h2 {
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+
+/* =========================
+   4. FORM CONTROLS
+========================= */
+
+.step {
+    padding-bottom: 8px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #eceef5;
+}
+
+.step:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.step h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    margin-bottom: 14px;
+}
+
+.step h3 span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #2f5bea;
+    color: white;
+    font-size: 12px;
+}
+
+.input-group {
+    margin-bottom: 14px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 6px;
+    color: #4b516b;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+input[type="text"],
+textarea,
+select {
+    width: 100%;
+    background: #f8f9fc;
+    color: #14162b;
+    border: 1px solid #d9dce8;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input[type="text"]:focus,
+textarea:focus,
+select:focus {
+    border-color: #2f5bea;
+    box-shadow: 0 0 0 3px rgba(47, 91, 234, 0.12);
+}
+
+select {
+    cursor: pointer;
+}
+
+input[type="color"] {
+    width: 100%;
+    height: 40px;
+    background: #f8f9fc;
+    border: 1px solid #d9dce8;
+    border-radius: 8px;
+    padding: 3px;
+    cursor: pointer;
+}
+
+input[type="file"] {
+    width: 100%;
+    font-size: 13px;
+    color: #4b516b;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #2f5bea;
+}
+
+.link-btn {
+    margin-top: 8px;
+    background: none;
+    border: none;
+    color: #2f5bea;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.link-btn:hover {
+    text-decoration: underline;
+}
+
+.swatches {
+    display: flex;
+    gap: 10px;
+}
+
+.swatch {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 0 0 1px #d9dce8;
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.swatch:hover {
+    transform: scale(1.15);
+}
+
+
+/* =========================
+   5. PREVIEW & EXPORT
+========================= */
+
+.canvas-wrap {
+    background: #eceef5;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+#animationCanvas {
+    display: block;
+    max-width: 100%;
+    max-height: 62vh;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 6px;
+    box-shadow: 0 6px 20px rgba(20, 22, 43, 0.18);
+}
+
+.playback-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.playback-controls button {
+    flex: 1;
+    padding: 10px;
+    background: #f1f2f8;
+    color: #14162b;
+    border: 1px solid #d9dce8;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.playback-controls button:hover {
+    background: #e3e6f4;
+}
+
+.export-section {
+    margin-top: 22px;
+}
+
+.export-section h3 {
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.export-section button {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    background: #2f5bea;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.export-section button:hover {
+    background: #2349c8;
+}
+
+.export-section button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#statusMessage {
+    color: #565c77;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+
+/* =========================
+   6. TEMPLATES & ABOUT
+========================= */
+
+.templates,
+.about {
+    margin-top: 70px;
+    text-align: center;
+}
+
+.templates h2,
+.about h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.section-lead {
+    max-width: 640px;
+    margin: 0 auto 28px;
+    color: #565c77;
+}
+
+.template-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.template-card {
+    background: white;
+    border: 1px solid #e3e5ee;
+    border-radius: 14px;
+    padding: 10px 10px 14px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+}
+
+.template-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(20, 22, 43, 0.12);
+}
+
+.template-card canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.template-card span {
+    font-weight: 600;
+    font-size: 14px;
+    color: #14162b;
+}
+
+.about-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.about-card {
+    background: white;
+    border: 1px solid #e3e5ee;
+    border-radius: 14px;
+    padding: 26px;
+}
+
+.about-card span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 14px;
+    border-radius: 50%;
+    background: #2f5bea;
+    color: white;
+    font-weight: bold;
+}
+
+.about-card h3 {
+    margin-bottom: 8px;
+}
+
+.about-card p {
+    color: #565c77;
+    font-size: 14px;
+}
+
+.built-with {
+    max-width: 700px;
+    margin: 28px auto 0;
+    color: #7a8099;
+    font-size: 13px;
+}
+
+
+/* =========================
+   7. FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    padding: 26px;
+    margin-top: 60px;
+    color: #7a8099;
+    font-size: 14px;
+    border-top: 1px solid #e3e5ee;
+    background: white;
+}
+
+
+/* =========================
+   8. RESPONSIVE
+========================= */
+
+@media (max-width: 960px) {
+
+    .editor {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-section {
+        position: static;
+        order: -1;
+    }
+
+    .about-steps {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    nav {
+        gap: 16px;
+    }
+
+    .heading h1 {
+        font-size: 29px;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .two-col {
+        grid-template-columns: 1fr;
+    }
+
+}
