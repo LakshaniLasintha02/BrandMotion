@@ -12,6 +12,7 @@ Coming soon!
 
 <!-- Add your application screenshot or GIF here -->
 
+![BrandMotion Preview](BrandMotion.hpeg)
 
 ## 💡 Why I Built It
 
